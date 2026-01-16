@@ -1,0 +1,18 @@
+{
+    "biscuits": {
+        "price": 20.0,
+        "quantity": 3
+    },
+    "chips": {
+        "price": 30.0,
+        "quantity": 18
+    },
+    "chocolate": {
+        "price": 50.0,
+        "quantity": 6
+    },
+    "cake": {
+        "price": 30.0,
+        "quantity": 5
+    }
+}

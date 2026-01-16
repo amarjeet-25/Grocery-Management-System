@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Grocery Store Management</title>
+    <style>
+        body { font-family: Arial; background: #f7f7f7; padding: 20px; }
+        h1 { text-align: center; }
+        table { width: 80%; margin: auto; border-collapse: collapse; background: white; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+        th { background: #4CAF50; color: white; }
+        form { margin: 20px auto; width: 60%; background: white; padding: 20px; border-radius: 8px; }
+        input { padding: 8px; margin: 5px; }
+        button { padding: 8px 15px; background: #4CAF50; color: white; border: none; border-radius: 4px; }
+        a { color: red; text-decoration: none; }
+        .nav { text-align: center; margin-bottom: 20px; }
+        .nav a { margin: 0 15px; color: #4CAF50; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>🛒 Grocery Store Management System</h1>
+    <div class="nav">
+        <a href="/">Home</a> |
+        <a href="/billing">Billing</a>
+    </div>
+
+    <form method="POST" action="/add">
+        <h3>Add New Item</h3>
+        <input type="text" name="name" placeholder="Item name" required>
+        <input type="number" step="0.01" name="price" placeholder="Price ₹" required>
+        <input type="number" name="quantity" placeholder="Quantity" required>
+        <button type="submit">Add Item</button>
+    </form>
+
+    <form method="POST" action="/search" style="text-align:center;">
+        <input type="text" name="query" placeholder="Search items..." required>
+        <button type="submit">Search</button>
+    </form>
+
+    {% if search_query %}
+        <h3 style="text-align:center;">Search Results for "{{ search_query }}"</h3>
+    {% endif %}
+
+    <table>
+        <tr>
+            <th>Item</th>
+            <th>Price (₹)</th>
+            <th>Quantity</th>
+            <th>Update</th>
+            <th>Delete</th>
+        </tr>
+        {% for item, details in inventory.items() %}
+        <tr>
+            <form method="POST" action="/update/{{ item }}">
+                <td>{{ item.title() }}</td>
+                <td><input type="number" step="0.01" name="price" value="{{ details.price }}"></td>
+                <td><input type="number" name="quantity" value="{{ details.quantity }}"></td>
+                <td><button type="submit">Update</button></td>
+                <td><a href="/delete/{{ item }}">Delete</a></td>
+            </form>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
